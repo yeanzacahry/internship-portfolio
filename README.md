@@ -1,0 +1,41 @@
+# Internship Portfolio | AI-assisted practice projects
+
+Two small, reproducible practice projects prepared with AI assistance for internship interview preparation. These are original learning demos, not production deployments or employer work. The API tests use a local mock and the video input is synthetic; no real platform or model performance is claimed.
+
+## 1 · LLM API diagnostics / 大模型接口诊断
+
+Python CLI for checking compatible chat-completion endpoints and classifying successful responses, authentication/permission failures, throttling, server errors, malformed responses and timeouts. API keys are read from the environment and not logged. The local mock needs no key.
+
+```bash
+python api_diagnostics.py --demo
+# Optional: supply your own HTTPS compatible endpoint and model
+python api_diagnostics.py --endpoint https://YOUR-ENDPOINT/v1/chat/completions --model YOUR-MODEL
+```
+
+See [mock scenario results](api_demo.json). The seven cases were simulated, not real provider evaluations.
+
+## 2 · Video content analytics / 视频内容运营数据分析
+
+Python/Pandas pipeline that validates a CSV, removes duplicate IDs and invalid rows, calculates weighted and median engagement, and produces CSV summaries, charts and an HTML report. The demo fixture has 120 valid synthetic records plus one duplicate and one invalid record; it is **not real Bilibili data**.
+
+```bash
+python -m pip install -r requirements.txt
+python video_analytics.py
+```
+
+Preview of the synthetic dataset:
+
+![Engagement analytics demo](overview.png)
+
+## Reproduce the tests
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest test_projects -v
+```
+
+Five tests cover the mock API scenarios and insecure credentials, missing fields, cleaning and metrics, and an end-to-end report generation. Python 3.10+.
+
+[Download the organized source package](full-projects.zip) with module folders, fixtures, example outputs and tests.
+
+**Interview guide:** Explain HTTP error classes and mock vs. production behavior. Explain the difference between weighted engagement and per-video median, data cleaning, sample counts, and why correlation is not causation. These are AI-assisted practice demos; reproduce and understand them before claiming skills or independent authorship.
