@@ -1,6 +1,6 @@
 # Internship Portfolio | AI-assisted practice projects
 
-Two small, reproducible practice projects prepared with AI assistance for internship interview preparation. These are original learning demos, not production deployments or employer work. The API tests use a local mock and the video input is synthetic; no real platform or model performance is claimed.
+Three small, reproducible practice projects prepared with AI assistance for internship interview preparation. These are original learning demos, not production deployments or employer work. The API tests use a local mock and the video input is synthetic; no real platform or model performance is claimed.
 
 ## 1 · LLM API diagnostics / 大模型接口诊断
 
@@ -26,6 +26,16 @@ python video_analytics.py
 Preview of the synthetic dataset:
 
 ![Engagement analytics demo](overview.png)
+
+## 3 · Echo Arena / 临界回响：游戏战斗与版本QA原型
+
+Original 2D action prototype with directional strikes, attack windup and recovery, finite stamina, dash invulnerability, a two-phase boss, A/B balance presets, and local event telemetry. Download [the playable HTML](arena-duel.html) and open it locally in a browser (no installation). See [design and QA notes](ARENA_README.md), [automated simulation tests](arena-tests.cjs), and [source bundle](echo-arena-source.zip).
+
+```sh
+node --test arena-tests.cjs
+```
+
+12 automated simulation tests passed. Manual playtesting and browser/device compatibility remain unverified in the build environment. All visuals are original geometric placeholders; final role art is intentionally replaceable. No commercial game materials or real-player data are included.
 
 ## Reproduce the tests
 
