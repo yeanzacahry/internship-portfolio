@@ -1,0 +1,17 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync(__dirname+'/clock-demo.html', 'utf8');
+const script = html.match(/<script id="clock-core">([\s\S]*?)<\/script>/)[1];
+const sandbox = vm.createContext({});
+vm.runInContext(script+'\nthis.api={initial,press,advance,parts,C,SEG};',sandbox);
+const { initial, press, advance, parts, C, SEG } = sandbox.api;
+let c=initial(23,59,59); advance(c,1000); assert.equal(parts(c).join(''),'000000');
+c=initial(12,34,59); advance(c,1000); assert.equal(parts(c).join(''),'123500');
+c=initial(0,0,0); advance(c,999); assert.equal(c.s,0); advance(c,1); assert.equal(c.s,1);
+press(c,C.MODE); press(c,C.MINUS); assert.equal(c.h,23); press(c,C.PLUS); assert.equal(c.h,0);
+press(c,C.MODE); press(c,C.MINUS); assert.equal(c.m,59); press(c,C.PLUS); assert.equal(c.m,0);
+press(c,C.MODE); press(c,C.MINUS); assert.equal(c.s,0); press(c,C.MINUS); assert.equal(c.s,59);
+advance(c,1500); assert.equal(c.s,59); press(c,C.MODE); advance(c,1000); assert.equal(c.m,1);
+assert.equal(SEG[8],127); assert.equal(parts(initial(9,8,7)).join(''),'090807');
+console.log('8 browser core checks passed.');

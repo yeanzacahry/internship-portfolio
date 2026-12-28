@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六位数字时钟 | 8051 硬件开发仿真</title>
+<style>
+:root{color-scheme:dark;--bg:#07131a;--panel:#10222b;--line:#22434d;--ink:#dbeef0;--muted:#8eabb4;--cyan:#45e6cc;--amber:#ffc079}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#15343f 0%,var(--bg) 52%);color:var(--ink);font:15px/1.6 "Microsoft YaHei",Arial,sans-serif;min-height:100vh}
+main{max-width:920px;margin:auto;padding:44px 20px 48px}h1{font-size:clamp(25px,5vw,38px);margin:3px 0 5px;font-weight:700;letter-spacing:.025em}h2{font-size:16px;margin:0 0 12px;color:#d3e4e8}p{margin:8px 0}.eyebrow{font-size:12px;letter-spacing:.19em;color:var(--cyan);font-weight:bold}.sub{color:var(--muted)}
+.board{position:relative;margin-top:26px;background:linear-gradient(145deg,#142b32,#091a22);border:1px solid #37616a;border-radius:22px;padding:22px;box-shadow:0 12px 50px #0007;overflow:hidden}
+.board:before,.board:after{content:"";position:absolute;top:10px;width:8px;height:8px;background:#758a88;border-radius:50%;box-shadow:inset 0 1px 3px #050b0c}.board:before{left:10px}.board:after{right:10px}
+.topline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.badge{font-size:12px;color:var(--cyan);border:1px solid #276761;border-radius:99px;padding:3px 10px;background:#123a38}.mono{font:12px ui-monospace,monospace;color:var(--muted)}
+.display{background:#030b10;border:1px solid #2f4650;border-radius:12px;padding:20px 15px 9px;margin:18px 0;box-shadow:inset 0 0 28px #020608;position:relative}
+.digits{display:flex;justify-content:center;gap:clamp(2px,1vw,10px);align-items:center}.digit{width:clamp(26px,10vw,94px);max-width:14%;height:auto}.segment{fill:#0a2828}.segment.on{fill:var(--cyan);filter:drop-shadow(0 0 3px #38eac1)}.digit.edit .segment.on{fill:var(--amber);filter:drop-shadow(0 0 3px #f8b055)}.colon{font-size:clamp(22px,5vw,50px);font-weight:bold;color:var(--cyan);opacity:.9}.caption{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;letter-spacing:.12em}.controls{display:flex;gap:8px;flex-wrap:wrap}
+button,select{border:1px solid #335965;border-radius:9px;background:#18343d;color:var(--ink);padding:10px 13px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:var(--cyan)}button:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:3px}button.primary{background:var(--cyan);color:#062722;font-weight:bold}button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.card{border:1px solid var(--line);border-radius:14px;padding:17px;background:var(--panel)}.small{font-size:13px;color:var(--muted)}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.value{padding:9px;background:#0a1b23;border-radius:8px}.value b{display:block;font:600 19px ui-monospace,monospace;color:var(--cyan);margin-bottom:3px}.scan{display:flex;gap:5px;justify-content:space-between;margin:9px 0}.scan span{text-align:center;background:#0a1b23;padding:7px 4px;border-radius:6px;flex:1;font:12px ui-monospace,monospace;color:#7d9da4}.scan span.hot{background:#21574e;color:#f1fffc}.foot{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:12px;color:var(--muted)}ol{padding-left:18px;margin:6px 0}code{color:#72dbc6} @media(max-width:620px){.grid{grid-template-columns:1fr}.board{padding:17px}.display{padding:14px 5px 7px}.controls{gap:6px}button,select{padding:9px 10px}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">EMBEDDED SYSTEMS · 8051 LEARNING LAB</p>
+<h1>六位数字电子时钟</h1>
+<p class="sub">24 小时制 · 数码管动态扫描 · 按键校时 · 边界测试</p>
+<section class="board" aria-label="数字时钟仿真">
+<div class="topline"><span class="badge" id="mode">正常计时</span><span class="mono">AT89C52 / 12 MHz / TIMER2</span></div>
+<div class="display"><div class="digits" id="digits" aria-hidden="true"></div><div class="caption" id="clockText" role="timer">12:00:00</div></div>
+<div class="controls">
+<button class="primary" id="modeBtn">MODE｜模式</button><button id="plus">＋｜加</button><button id="minus">－｜减</button>
+<button id="reset">重置</button><button id="midnight">跨日演示</button>
+<label class="small">速度 <select id="speed"><option value="1">1× 实时</option><option value="10">10×</option><option value="60">60×</option></select></label>
+</div>
+<p class="small" id="hint">MODE 依次切换时、分、秒设置；设置时暂停计时。</p>
+</section>
+<div class="grid">
+<section class="card"><h2>动态扫描 · 慢速示意</h2><div class="scan" id="scan"></div><p class="mono" id="bits">P1 SEG = 0x00 · P2 DIG = 0x00</p><p class="small">示意灯每 180 ms 跳位，方便观察；固件计划每 1 ms 切换一位，先关位选再改段码，单个数码管刷新约 167 Hz。</p></section>
+<section class="card"><h2>硬件参数 · 设计计算</h2><div class="values"><div class="value"><b>1 ms</b><span class="small">定时器节拍</span></div><div class="value"><b>20 ms</b><span class="small">稳定消抖</span></div><div class="value"><b>FC18</b><span class="small">T2 重装值</span></div></div><p class="small">设置模式隔离进位计算；模式键、增减键采用稳定按下边沿，长按不连发。</p></section>
+<section class="card"><h2>复现步骤</h2><ol class="small"><li>选择跨日演示，观察 23:59:58 → 00:00:00。</li><li>按 MODE 切换小时，＋/－验证 23 ↔ 00。</li><li>切换分钟、秒，验证 59 ↔ 00，再回正常计时。</li></ol></section>
+<section class="card"><h2>版本定位</h2><p class="small">这是与 C 固件逻辑对应的浏览器教学仿真；采用系统计时模拟时间，不连接硬件。固件核心在桌面编译器上测试，Keil、Proteus 和实体电路均待复现验证。未宣称独立商业开发或实测性能。</p></section>
+</div><p class="foot">原版课程电子时钟经历基础上的 AI 辅助学习练习 · 不使用个人资料或商业资产。</p>
+</main>
+<script id="clock-core">
+const C={RUN:0,H:1,M:2,S:3,MODE:1,PLUS:2,MINUS:4};
+const SEG=[63,6,91,79,102,109,125,7,127,111];
+function initial(h=12,m=0,s=0){return {h:h%24,m:m%60,s:s%60,mode:0,ms:0}}
+function press(c,k){if(k===C.MODE){c.mode=(c.mode+1)%4;c.ms=0;return}if(!c.mode)return;
+const f=['','h','m','s'][c.mode],lim=c.mode===C.H?24:60;
+if(k===C.PLUS)c[f]=(c[f]+1)%lim;else if(k===C.MINUS)c[f]=(c[f]+lim-1)%lim}
+function advance(c,delta){if(c.mode||!Number.isFinite(delta)||delta<0)return;
+const whole=Math.floor((c.ms+delta)/1000);c.ms=(c.ms+delta)%1000;
+const t=(c.h*3600+c.m*60+c.s+whole)%86400;c.h=Math.floor(t/3600);c.m=Math.floor(t/60)%60;c.s=t%60}
+function parts(c){return [Math.floor(c.h/10),c.h%10,Math.floor(c.m/10),c.m%10,Math.floor(c.s/10),c.s%10]}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const polygons=['10,3 40,3 45,8 40,13 10,13 5,8','43,12 48,7 48,35 43,40 38,35 38,17','43,46 48,41 48,69 43,74 38,69 38,51','10,69 40,69 45,74 40,79 10,79 5,74','2,46 7,41 12,46 12,69 7,74 2,69','2,12 7,7 12,12 12,35 7,40 2,35','10,36 40,36 45,41 40,46 10,46 5,41'];
+const ns='http://www.w3.org/2000/svg', elems=[];
+for(let i=0;i<6;i++){if(i===2||i===4){const a=document.createElement('span');a.className='colon';a.textContent=':';$('digits').append(a)}
+const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 50 82');svg.classList.add('digit');
+for(const pts of polygons){const el=document.createElementNS(ns,'polygon');el.setAttribute('points',pts);el.classList.add('segment');svg.append(el)}
+$('digits').append(svg);elems.push(svg);const chip=document.createElement('span');chip.textContent='D'+i;$('scan').append(chip)}
+let state=initial(),last=performance.now(),scan=0,scanLast=last;
+const hex=n=>'0x'+n.toString(16).padStart(2,'0').toUpperCase();
+function paint(){const p=parts(state);elems.forEach((svg,i)=>{svg.classList.toggle('edit',state.mode===Math.floor(i/2)+1);Array.from(svg.children).forEach((el,b)=>el.classList.toggle('on',!!(SEG[p[i]]&(1<<b))))});
+const t=p.join('').replace(/(..)(..)(..)/,'$1:$2:$3');if($('clockText').textContent!==t)$('clockText').textContent=t;
+$('mode').textContent=['正常计时','设置小时','设置分钟','设置秒钟'][state.mode];$('plus').disabled=$('minus').disabled=!state.mode;
+Array.from($('scan').children).forEach((e,i)=>e.classList.toggle('hot',i===scan));
+$('bits').textContent='P1 SEG = '+hex(SEG[p[scan]])+' · P2 DIG = '+hex(1<<scan)}
+function tick(now){advance(state,Math.max(0,now-last)*Number($('speed').value));last=now;if(now-scanLast>=180){scan=(scan+1)%6;scanLast=now}paint();requestAnimationFrame(tick)}
+$('modeBtn').onclick=()=>{press(state,C.MODE);last=performance.now();paint()};
+$('plus').onclick=()=>{press(state,C.PLUS);paint()};$('minus').onclick=()=>{press(state,C.MINUS);paint()};
+$('reset').onclick=()=>{state=initial();$('speed').value='1';last=performance.now();paint()};
+$('midnight').onclick=()=>{state=initial(23,59,58);$('speed').value='1';last=performance.now();paint()};
+$('speed').onchange=()=>{last=performance.now()};
+paint();requestAnimationFrame(tick);
+</script>
+</body></html>

@@ -1,6 +1,6 @@
 # Internship Portfolio | AI-assisted practice projects
 
-Three small, reproducible practice projects prepared with AI assistance for internship interview preparation. These are original learning demos, not production deployments or employer work. The API tests use a local mock and the video input is synthetic; no real platform or model performance is claimed.
+Four small, reproducible practice projects prepared with AI assistance for internship interview preparation. These are original learning demos, not production deployments or employer work. The API tests use a local mock and the video input is synthetic; no real platform or model performance is claimed.
 
 ## 1 · LLM API diagnostics / 大模型接口诊断
 
@@ -36,6 +36,18 @@ node --test arena-tests.cjs
 ```
 
 12 automated simulation tests passed. Manual playtesting and browser/device compatibility remain unverified in the build environment. All visuals are original geometric placeholders; final role art is intentionally replaceable. No commercial game materials or real-player data are included.
+
+## 4 · Six-digit digital clock / 六位数字电子时钟
+
+AT89C52 embedded learning project with a 24-hour timekeeping state machine, Timer2 tick design, six-digit seven-segment multiplexing, three calibration buttons, and debouncing. Download [the interactive browser demonstration](clock-demo.html) and open it locally (no installation), read [design, pin mapping and test notes](CLOCK_README.md), or download [the firmware and tests](clock-firmware-source.zip).
+
+```sh
+gcc -std=c90 -Wall -Wextra -Werror -pedantic clock_core.c clock_tests.c -o clock_tests
+./clock_tests
+node clock-demo-tests.cjs
+```
+
+12 portable C checks and 8 JavaScript core checks passed. The target-specific Keil C51 compilation, Proteus simulation, physical circuit and browser compatibility remain unverified. This is an AI-assisted educational practice expansion, not a verified physical implementation.
 
 ## Reproduce the tests
 
