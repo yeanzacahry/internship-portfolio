@@ -59,3 +59,17 @@ python -m unittest test_projects -v
 Five tests cover the mock API scenarios and insecure credentials, missing fields, cleaning and metrics, and an end-to-end report generation. Python 3.10+.
 
 [Download the organized source package](full-projects.zip) with module folders, fixtures, example outputs and tests.
+
+
+## 5 · Game QA Lab / 游戏接口自动化与 SQL 数据校验
+
+Local synthetic game-version QA practice (AI-assisted): Python HTTP API, 18 passing automated tests, SQLite CRUD and multi-table JOIN, idempotent event replay, A/B summary and shell log triage. No real-game or player data.
+
+- [Project and complete reproduction guide](game-qa-lab/)
+- [Test results](game-qa-lab/test-results.txt) · [Synthetic A/B report](game-qa-lab/report.json) · [Defect reproduction exercise](game-qa-lab/defect-repro.md) · [Source ZIP](game-qa-lab/game-qa-lab-source.zip)
+
+```bash
+cd game-qa-lab
+python -m unittest test_http -v
+python sql_practice.py
+```
