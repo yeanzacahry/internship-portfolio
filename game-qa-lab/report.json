@@ -1,0 +1,20 @@
+{
+  "builds": [
+    {
+      "build": "A",
+      "label": "baseline",
+      "sessions": 1,
+      "events": 2,
+      "crashes": 0,
+      "avg_latency_ms": 35.0
+    },
+    {
+      "build": "B",
+      "label": "candidate",
+      "sessions": 1,
+      "events": 3,
+      "crashes": 1,
+      "avg_latency_ms": 50.0
+    }
+  ]
+}

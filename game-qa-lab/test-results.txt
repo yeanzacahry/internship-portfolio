@@ -1,0 +1,23 @@
+test_404 (test_http.QA.test_404) ... ok
+test_ab_join_and_replay (test_http.QA.test_ab_join_and_replay) ... ok
+test_create_and_read (test_http.QA.test_create_and_read) ... ok
+test_db_constraints (test_http.QA.test_db_constraints) ... ok
+test_delete (test_http.QA.test_delete) ... ok
+test_empty_report (test_http.QA.test_empty_report) ... ok
+test_health (test_http.QA.test_health) ... ok
+test_invalid_json (test_http.QA.test_invalid_json) ... ok
+test_invalid_kind (test_http.QA.test_invalid_kind) ... ok
+test_invalid_values (test_http.QA.test_invalid_values) ... ok
+test_missing_fields (test_http.QA.test_missing_fields) ... ok
+test_object_required (test_http.QA.test_object_required) ... ok
+test_parallel_duplicate (test_http.QA.test_parallel_duplicate) ... ok
+test_replay_and_conflict (test_http.QA.test_replay_and_conflict) ... ok
+test_sql_injection_query (test_http.QA.test_sql_injection_query) ... ok
+test_unknown_build (test_http.QA.test_unknown_build) ... ok
+test_unknown_session (test_http.QA.test_unknown_session) ... ok
+test_wrong_content_type (test_http.QA.test_wrong_content_type) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 9.140s
+
+OK

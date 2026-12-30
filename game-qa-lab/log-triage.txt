@@ -1,0 +1,15 @@
+--- HTTP status counts ---
+      1 status=200
+      7 status=201
+      1 status=404
+      1 status=409
+      1 status=422
+--- client/server errors (if any) ---
+2026-12-30 19:47:48,965 INFO method=POST path=/events status=409 code=id_conflict
+2026-12-30 19:47:48,966 INFO method=POST path=/events status=404 code=unknown_session
+2026-12-30 19:47:48,968 INFO method=POST path=/events status=422 code=invalid_event
+--- Foreign-key violations ---
+[]
+--- Build / sessions / event count ---
+A 1 2
+B 1 3

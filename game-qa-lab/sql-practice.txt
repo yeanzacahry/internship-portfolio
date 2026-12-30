@@ -1,0 +1,2 @@
+JOIN after UPDATE: ('baseline', 'practice', 30)
+INSERT, SELECT, UPDATE, JOIN, DELETE: PASS
