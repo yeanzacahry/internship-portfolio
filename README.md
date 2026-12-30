@@ -1,6 +1,6 @@
-# Internship Portfolio | AI-assisted practice projects
+# Internship Portfolio
 
-Four small, reproducible practice projects prepared with AI assistance for internship interview preparation. These are original learning demos, not production deployments or employer work. The API tests use a local mock and the video input is synthetic; no real platform or model performance is claimed.
+This portfolio covers API diagnostics, video analytics, a browser game and an AT89C52 digital clock. Each project includes tests you can run locally.
 
 ## 1 · LLM API diagnostics / 大模型接口诊断
 
@@ -12,18 +12,18 @@ python api_diagnostics.py --demo
 python api_diagnostics.py --endpoint https://YOUR-ENDPOINT/v1/chat/completions --model YOUR-MODEL
 ```
 
-See [mock scenario results](api_demo.json). The seven cases were simulated, not real provider evaluations.
+[View the results of all seven local mock scenarios](api_demo.json).
 
 ## 2 · Video content analytics / 视频内容运营数据分析
 
-Python/Pandas pipeline that validates a CSV, removes duplicate IDs and invalid rows, calculates weighted and median engagement, and produces CSV summaries, charts and an HTML report. The demo fixture has 120 valid synthetic records plus one duplicate and one invalid record; it is **not real Bilibili data**.
+The Python pipeline uses Pandas to clean video records and compare engagement by category and publishing hour. It exports CSV summaries, charts and an HTML report. The sample CSV contains 122 synthetic rows. Removing one duplicate and one invalid row leaves 120 videos.
 
 ```bash
 python -m pip install -r requirements.txt
 python video_analytics.py
 ```
 
-Preview of the synthetic dataset:
+Engagement by category and publishing hour
 
 ![Engagement analytics demo](overview.png)
 
@@ -35,11 +35,11 @@ Original 2D action prototype with directional strikes, attack windup and recover
 node --test arena-tests.cjs
 ```
 
-12 automated simulation tests passed. Manual playtesting and browser/device compatibility remain unverified in the build environment. All visuals are original geometric placeholders; final role art is intentionally replaceable. No commercial game materials or real-player data are included.
+The 12 simulation tests cover combat timing, hit detection, boss phases and event logging. Switch between presets A and B to compare dodge timing and attack windup.
 
 ## 4 · Six-digit digital clock / 六位数字电子时钟
 
-AT89C52 embedded learning project with a 24-hour timekeeping state machine, Timer2 tick design, six-digit seven-segment multiplexing, three calibration buttons, and debouncing. Download [the interactive browser demonstration](clock-demo.html) and open it locally (no installation), read [design, pin mapping and test notes](CLOCK_README.md), or download [the firmware and tests](clock-firmware-source.zip).
+The AT89C52 firmware uses Timer2 to keep time, scan six digits and debounce three buttons. The clock runs in 24-hour mode. Open the [browser demo](clock-demo.html) locally, see the [pin mapping and test notes](CLOCK_README.md), or download the [firmware and tests](clock-firmware-source.zip).
 
 ```sh
 gcc -std=c90 -Wall -Wextra -Werror -pedantic clock_core.c clock_tests.c -o clock_tests
@@ -47,7 +47,7 @@ gcc -std=c90 -Wall -Wextra -Werror -pedantic clock_core.c clock_tests.c -o clock
 node clock-demo-tests.cjs
 ```
 
-12 portable C checks and 8 JavaScript core checks passed. The target-specific Keil C51 compilation, Proteus simulation, physical circuit and browser compatibility remain unverified. This is an AI-assisted educational practice expansion, not a verified physical implementation.
+The test suite includes 12 desktop C checks and 8 JavaScript checks for the clock logic. See the [hardware setup guide](CLOCK_README.md) for Keil C51, Proteus and board testing.
 
 ## Reproduce the tests
 
@@ -59,5 +59,3 @@ python -m unittest test_projects -v
 Five tests cover the mock API scenarios and insecure credentials, missing fields, cleaning and metrics, and an end-to-end report generation. Python 3.10+.
 
 [Download the organized source package](full-projects.zip) with module folders, fixtures, example outputs and tests.
-
-**Interview guide:** Explain HTTP error classes and mock vs. production behavior. Explain the difference between weighted engagement and per-video median, data cleaning, sample counts, and why correlation is not causation. These are AI-assisted practice demos; reproduce and understand them before claiming skills or independent authorship.

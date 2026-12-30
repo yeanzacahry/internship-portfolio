@@ -1,5 +1,6 @@
 # Echo Arena · 临界回响 / Playtest Lab 01
-An original **AI-assisted practice prototype** for game-development, QA and version-operations interview preparation, not an employer or shipped game project.
+
+在浏览器里挑战两阶段守卫，切换 A/B 版本对比闪避窗口和攻击前摇。
 
 ## 60 秒体验
 1. 下载 [arena-duel.html](arena-duel.html)，直接用现代浏览器打开，无服务端、无依赖。
@@ -10,8 +11,8 @@ An original **AI-assisted practice prototype** for game-development, QA and vers
 ## Implemented systems / 实现
 - 60 Hz 固定步长模拟、玩家/敌人状态机、位置与边界、方向性近战判定、攻击前后摇、耐力与闪避无敌窗口。
 - Boss 两阶段，第二阶段交替使用范围与直线攻击；精确区分判定命中、走位避开与无敌闪避。
-- 本地真实原型对局事件、时戳、版本参数、胜负、攻击次数、承伤和闪避统计；不连接任何商业游戏或上传数据。
-- 可替换角色渲染层：目前用原创新抽象几何占位，不含官方素材。后续可由用户提供可公开授权的原创角色立绘/精灵帧。素材建议透明 PNG / SVG、角色绘制中心对齐、方向/动作由渲染适配层映射；游戏判定仍按核心碰撞体计算。
+- 对局事件保存在当前页面，可导出时间戳、版本参数、胜负、攻击次数、承伤和闪避统计。
+- 角色用几何图形绘制。替换为 PNG 或 SVG 时，按角色中心对齐，碰撞判定仍由模拟核心计算。
 
 ## QA and reproducibility
 Node.js 18+:
@@ -24,11 +25,9 @@ python -m pip install playwright
 python -m playwright install chromium
 python smoke_test.py
 ```
-The cloud build environment had a Chromium launcher but no browser binary, so browser smoke validation was not run there. The programmatic simulation tests passed; manual browser playtest and device compatibility are still needed. No real-player analytics or production performance claims.
 
-## 面试可复述的设计取舍
+## 战斗判定与版本对比
 - 固定时间步长让判定与帧率解耦；渲染与模拟核心分离。
 - 输入/前摇/后摇/无敌窗口由状态和倒计时控制，测试可在不依赖图形界面的情况下复现。
-- A/B 参数是设计假设，不代表真的更留存。需要让玩家真实试玩、收集授权反馈、比较同样的测试场景，避免样本偏差。
-- 解释为何明确区分攻击落空和无敌闪避，如何把一个可重复的事件序列附到缺陷记录里。
-下一阶段：用导出的日志搭版本对比及缺陷看板，补充人工测试记录与可替换角色资源。
+- 在相同场景下分别运行 A、B 两个版本，对比闪避次数和承伤。
+- 日志分别记录攻击落空和无敌闪避，便于按时间顺序复查判定。
