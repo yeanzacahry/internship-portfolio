@@ -1,0 +1,14 @@
+26 checks passed
+test_alarm_transitions (test_integration.Integration.test_alarm_transitions) ... ok
+test_all_samples_retained (test_integration.Integration.test_all_samples_retained) ... ok
+test_fixture_deterministic (test_integration.Integration.test_fixture_deterministic) ... ok
+test_isolated_spike_suppressed (test_integration.Integration.test_isolated_spike_suppressed) ... ok
+test_malformed_csv_fails (test_integration.Integration.test_malformed_csv_fails) ... ok
+test_rejections_do_not_clear_alarm (test_integration.Integration.test_rejections_do_not_clear_alarm) ... ok
+test_report_html (test_integration.Integration.test_report_html) ... ok
+test_report_rejects_corrupted_rows (test_integration.Integration.test_report_rejects_corrupted_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.115s
+
+OK
