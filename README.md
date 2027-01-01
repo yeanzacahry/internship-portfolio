@@ -73,3 +73,27 @@ cd game-qa-lab
 python -m unittest test_http -v
 python sql_practice.py
 ```
+
+
+## 6 · Sensor Logger Lab / 传感器采样、滤波与告警验证
+
+Portable C99 processing core for simulated 12-bit ADC inputs, median-3 and moving-average-5 filters, hysteresis, timestamp validation and fault replay. Python generates a standalone HTML/SVG report. 161 synthetic records, 26 C checks and 8 Python integration tests passed; no physical hardware validation.
+
+- [Project and reproduction guide](sensor-logger-lab/README.md) · [Demo report (download and open locally)](sensor-logger-lab/demo-report.html) · [Test results](sensor-logger-lab/test-results.txt) · [Source ZIP](sensor-logger-lab/sensor-logger-lab-source.zip)
+
+```sh
+cd sensor-logger-lab
+sh verify.sh
+```
+
+## Verification directory / 项目验证索引
+
+| Project | Run locally from repository root | Scope |
+| --- | --- | --- |
+| API and analytics | `python -m unittest test_projects -v` | Local mock and synthetic data |
+| Echo Arena | `node --test arena-tests.cjs` | Deterministic combat simulation |
+| Digital clock | `gcc -std=c90 -Wall -Wextra -Werror -pedantic clock_core.c clock_tests.c -o clock_tests && ./clock_tests`; `node clock-demo-tests.cjs` | Desktop clock logic, not physical hardware |
+| Game QA Lab | `cd game-qa-lab && python -m unittest test_http -v && python sql_practice.py` | Local synthetic HTTP/SQLite |
+| Sensor Logger | `cd sensor-logger-lab && sh verify.sh` | Host C/Python, synthetic ADC only |
+
+These are AI-assisted practice projects for learning and interview preparation. Reproduce and understand the tests before describing personal skills. No employer, production or physical hardware work is implied.
