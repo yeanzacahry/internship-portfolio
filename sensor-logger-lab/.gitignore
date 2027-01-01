@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+sensor_logger
+sensor_logger.exe
+sensor_tests
+sensor_tests.exe
+output.csv
+report.html
